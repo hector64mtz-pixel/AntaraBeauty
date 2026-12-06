@@ -25,7 +25,9 @@
         }
 
         body {
-            background-color: #fbf9f6;
+            background-color: #6b1d2f;
+            background-image: radial-gradient(circle at 50% 0%, #8a2a3f 0%, #6b1d2f 45%, #4e1322 100%);
+            background-attachment: fixed;
             position: relative;
             margin: 0;
             padding: 0;
@@ -295,7 +297,7 @@
         }
         .category-header h2 {
             font-family: 'Playfair Display', serif;
-            color: #000000;
+            color: #fbf3ea;
             margin: 0;
             font-size: 30px;
             font-weight: 700;
@@ -309,7 +311,7 @@
             position: absolute;
             width: 60%;
             height: 2px;
-            background: #000000;
+            background: #e8c9a0;
             bottom: -6px;
             left: 20%;
             border-radius: 2px;
@@ -349,7 +351,7 @@
             font-weight: 600;
             font-size: 12px;
             letter-spacing: 0.5px;
-            color: var(--text-muted);
+            color: #f3e3d3;
         }
 
         .product-card {
@@ -494,7 +496,35 @@
             text-align: center;
             padding: 50px 20px;
             font-weight: 600;
-            color: var(--text-muted);
+            color: #f3e3d3;
+        }
+
+        /* ====== EMOJIS NAVIDEÑOS AL INICIAR ====== */
+        .navidad-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 4000;
+        }
+        .navidad-emoji {
+            position: absolute;
+            top: -60px;
+            line-height: 1;
+            user-select: none;
+            will-change: transform, opacity;
+            animation-name: caerNavidad;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+        @keyframes caerNavidad {
+            0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+            10%  { opacity: 1; }
+            85%  { opacity: 1; }
+            100% { transform: translate3d(var(--drift, 0px), 110vh, 0) rotate(var(--spin, 180deg)); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .navidad-layer { display: none; }
         }
 
         @media (max-width: 600px) {
@@ -706,6 +736,33 @@
     </div>
 
     <script>
+        // ====== Lluvia de emojis navideños al iniciar ======
+        (function lluviaNavidena() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const emojis = ['🎄','🎁','❄️','⛄','🎅','⭐','🔔','✨','🦌','🍪'];
+            const capa = document.createElement('div');
+            capa.className = 'navidad-layer';
+            capa.setAttribute('aria-hidden', 'true');
+            const total = window.innerWidth < 600 ? 28 : 45;
+            for (let i = 0; i < total; i++) {
+                const e = document.createElement('span');
+                e.className = 'navidad-emoji';
+                e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                e.style.left = (Math.random() * 100) + 'vw';
+                e.style.fontSize = (18 + Math.random() * 22) + 'px';
+                e.style.animationDuration = (3.5 + Math.random() * 3) + 's';
+                e.style.animationDelay = (Math.random() * 2.5) + 's';
+                e.style.setProperty('--drift', ((Math.random() - 0.5) * 160) + 'px');
+                e.style.setProperty('--spin', ((Math.random() - 0.5) * 540) + 'deg');
+                capa.appendChild(e);
+            }
+            const montar = () => {
+                document.body.appendChild(capa);
+                setTimeout(() => capa.remove(), 9000);
+            };
+            if (document.body) montar(); else document.addEventListener('DOMContentLoaded', montar);
+        })();
+
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyvUPizshlJP3jy4qW-ryt_47DBW73PF2CKzMy5AQmjBa-hNV351ww1KO9FpA4CycIw/exec";
 
         let datosOriginales = [];
